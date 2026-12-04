@@ -6,7 +6,7 @@
     <h1><c:out value="${requestScope.heading}"/></h1>
     <p><c:out value="${requestScope.message}"/></p>
     <p>Metoda żądania: <c:out value="${pageContext.request.method}"/></p>
-    <a class="button" href="${pageContext.request.contextPath}/">Powrót do strony głównej</a>
+    <a class="button" href="<c:url value='/'/>">Powrót do strony głównej</a>
 </section>
 
 <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
