@@ -2,119 +2,126 @@
 
 Projekt zaliczeniowy – Programowanie aplikacji internetowych MVC.
 
-Autor: Illia Pryimak, nr albumu 164657.
+Autor: Illia Pryimak, numer albumu 164657.
 
 Repozytorium: https://github.com/PryimakIllia/mvc-projekt-pryimak
 
-## Temat
+## Cel i zakres części I
 
-StudyPlanner to aplikacja internetowa wspierająca organizację nauki.
-Docelowo student będzie zarządzać przedmiotami i zadaniami, określać terminy
-oraz śledzić postęp wykonania. Projekt będzie rozwijany etapami w dwóch technologiach.
+StudyPlanner pomaga organizować naukę. Zadanie (Task) należy do jednego przedmiotu (Subject).
+Część I oferuje listę, szczegóły, dodawanie, edycję i usuwanie zadań przez POST.
+Wyszukiwanie działa po nazwie zadania i przedmiotu, bez rozróżniania wielkości liter.
+Checkbox „Ukończone” pozwala zmieniać status podczas dodawania i edycji.
 
-## Struktura repozytorium
+Dane są przechowywane w pamięci, wspólne dla całej aplikacji.
+Restart lub ponowne wdrożenie przywraca trzy zadania i trzy przedmioty przykładowe.
+Aplikacja nie ma jeszcze bazy danych ani logowania.
 
-- `czesc1-servlet-jsp` – aplikacja Servlet + JSP + JSTL, Tomcat 10.1.
-- `czesc2-spring-boot` – przyszła aplikacja Spring Boot + Thymeleaf.
-- `docs` – dokumentacja i tekst zgłoszenia tematu.
+## Struktura
 
-## Zakres etapu 1
+- czesc1-servlet-jsp – Servlet + JSP + JSTL, pakowanie WAR.
+- czesc2-spring-boot – miejsce na część II, Spring Boot + Thymeleaf.
+- docs – dokumentacja kolejnych etapów.
 
-- Projekt Maven z pakowaniem WAR i docelową wersją Java 21.
-- Strona `index.html` z linkiem GET i formularzem POST.
-- `StartServlet` z adnotacją `@WebServlet("/start")`.
-- Obsługa UTF-8, walidacja imienia oraz wyświetlanie powitania.
-- Wyświetlanie danych formularza jako tekstu dzięki kodowaniu znaków specjalnych HTML.
+Kod Javy jest podzielony na model, repository, listener, controller i pomocniczy util.
+Widoki są w WEB-INF/views; pliki CSS w css/style.css.
 
-Etap 1 nie zapisuje danych i nie udostępnia jeszcze zarządzania zadaniami ani logowania.
-JSP i JSTL będą użyte w dalszych etapach; zależności JSTL są już dodane.
-Generowanie HTML w servlecie odpowiada zakresowi pierwszych zajęć.
+## Wymagania uruchomienia części I
 
-## Wymagania
+- JDK 21.
+- Maven 3.9 lub nowszy albo Bundled Maven w IntelliJ IDEA.
+- Apache Tomcat 10.1.
+- Wolny port HTTP 8090; przy innym porcie należy zmienić adresy poniżej.
+- Git i internet przy klonowaniu oraz pierwszym pobieraniu zależności.
 
-- JDK 21.0.8
-- Maven dołączony do IntelliJ IDEA lub zewnętrzny Maven 3.9.9
-- Apache Tomcat 10.1; użyta wersja: 10.1.60.
-- Git i konto GitHub.
-- Dostęp do internetu przy pierwszym pobieraniu zależności Maven.
+Java używana przez IntelliJ, Maven i Tomcat powinna być ustawiona na JDK 21.
+W środowisku testowym użyto JDK 21.0.2, Maven 3.9.9 i Tomcat 10.1.60.
+Na domowym Windows serwerem jest Tomcat 10.1.62.
 
-## Uruchomienie części I
+## Uruchomienie części I z czystego klonu
 
-### Budowanie w IntelliJ IDEA
+1. Sklonuj repozytorium:
 
-1. Otwórz `czesc1-servlet-jsp/pom.xml` jako projekt Maven.
-2. Ustaw JDK 21 dla projektu i Maven Runner.
-3. Zsynchronizuj projekt Maven.
-4. Uruchom `Lifecycle > clean`, następnie `Lifecycle > package`.
-5. Sprawdź, czy powstał plik `czesc1-servlet-jsp/target/studyplanner.war`.
+   ~~~bat
+   cd /d C:\Projects
+   git clone https://github.com/PryimakIllia/mvc-projekt-pryimak.git
+   cd mvc-projekt-pryimak
+   ~~~
 
-Alternatywnie, jeżeli zewnętrzny Maven jest dostępny w terminalu,
-wykonaj w katalogu `czesc1-servlet-jsp`:
+   Jeśli katalog już istnieje, użyj swojej czystej kopii i git pull --ff-only.
 
-```bat
-mvn clean package
-```
+2. Otwórz czesc1-servlet-jsp/pom.xml w IntelliJ jako projekt Maven.
+   Wybierz Project SDK 21 oraz JDK 21 dla Maven Runner.
+   Zsynchronizuj projekt i uruchom Lifecycle > clean, następnie package.
 
-### Konfiguracja i uruchomienie Tomcata
+   Alternatywnie, jeśli mvn -v pokazuje Maven i Java 21:
 
-W sprawdzonym środowisku Windows Tomcat znajduje się w `C:\tomcat`.
-Porty 8080 i 8081 były zajęte przez inne aplikacje, dlatego zastosowano port 8090.
+   ~~~bat
+   cd czesc1-servlet-jsp
+   mvn clean package
+   cd ..
+   ~~~
 
-Przed pierwszym uruchomieniem otwórz `C:\tomcat\conf\server.xml`
-i ustaw `port="8090"` w aktywnym Connectorze HTTP/1.1.
-Pozostałe ustawienia oraz przykładowe Connectory wewnątrz komentarzy XML pozostaw bez zmian.
-Port 8090 musi być wolny na danym komputerze.
+3. Rozpakuj Tomcat 10.1, np. do C:\tomcat.
+   W C:\tomcat\conf\server.xml ustaw port="8090" w aktywnym HTTP Connectorze.
+   Nie zmieniaj przykładowych Connectorów w komentarzach XML.
 
-Skopiuj WAR i uruchom serwer w CMD:
+4. Zatrzymaj poprzednio działający Tomcat i skopiuj WAR z katalogu repozytorium:
 
-```bat
-copy /Y "C:\Projects\mvc-projekt-pryimak\czesc1-servlet-jsp\target\studyplanner.war" "C:\tomcat\webapps\studyplanner.war"
-cd /d C:\tomcat\bin
-catalina.bat run
-```
+   ~~~bat
+   copy /Y "czesc1-servlet-jsp\target\studyplanner.war" "C:\tomcat\webapps\studyplanner.war"
+   ~~~
 
-Ścieżki należy dostosować, jeśli projekt lub Tomcat znajdują się w innych katalogach.
-Tomcat musi korzystać z JDK 21, ponieważ WAR jest kompilowany dla tej wersji.
-Okno CMD pozostaje otwarte podczas pracy aplikacji; Ctrl+C zatrzymuje serwer.
+5. W CMD ustaw ścieżki i uruchom serwer:
 
-- Strona główna: http://localhost:8090/studyplanner/
-- Servlet GET: http://localhost:8090/studyplanner/start
-- Servlet POST: formularz na stronie głównej.
+   ~~~bat
+   set "JAVA_HOME=%USERPROFILE%\.jdks\openjdk-21.0.2"
+   set "CATALINA_HOME=C:\tomcat"
+   set "PATH=%JAVA_HOME%\bin;%PATH%"
+   cd /d C:\tomcat\bin
+   catalina.bat run
+   ~~~
 
-Na innym komputerze należy ponownie skonfigurować JDK, Maven i lokalny Tomcat.
-Plik `server.xml` należy do instalacji Tomcata i nie jest częścią tego repozytorium.
+   Ścieżka JAVA_HOME jest przykładem z domowego komputera autora. Jeśli Twój JDK jest
+   w innym miejscu, wskaż jego katalog główny, bez końcówki bin.
+   Zostaw okno CMD otwarte. Ctrl+C zatrzymuje serwer.
 
-## Sprawdzenie etapu
+6. Otwórz http://localhost:8090/studyplanner/tasks.
 
-Aplikacja została uruchomiona na Tomcat 10.1.60, na porcie 8090.
-Sprawdzono następujące scenariusze:
+Pierwsze wywołanie JSP może trwać dłużej, ponieważ Tomcat kompiluje widok.
 
-1. Wyświetlenie strony głównej z linkiem i formularzem.
-2. Przejście przez link GET: odpowiedź zawiera `Metoda żądania: GET`.
-3. Wysłanie imienia `Łukasz`: odpowiedź zawiera `Cześć, Łukasz!` i `POST`.
-4. Poprawne wyświetlanie liter ukraińskich w imieniu.
-5. Powrót na stronę główną.
-6. Wysłanie samych spacji: komunikat walidacji zamiast powitania.
-7. Wysłanie `<b>Jan</b>`: wyświetlenie dosłownego tekstu bez interpretacji jako HTML.
+## Obsługa
 
-## Kolejne etapy
+- Lista i wyszukiwanie: /tasks, np. /tasks?q=MVC.
+- Szczegóły: /tasks/details?id=1.
+- Dodawanie: GET formularza i POST /tasks/add.
+- Edycja: GET /tasks/edit?id=1, zapis POST /tasks/edit z ukrytym id.
+- Usuwanie: wyłącznie formularz POST /tasks/delete; GET zwraca 405.
+- Po poprawnym zapisie lub usunięciu następuje przekierowanie na listę (PRG).
+- Przy błędach walidacji formularz zachowuje wszystkie wpisane wartości i checkbox.
 
-Planowane funkcje: lista przedmiotów, zadania z terminem, zmiana statusu,
-edycja, usuwanie oraz filtrowanie. Szczegóły będą dostosowane do instrukcji kolejnych zajęć.
+Dodatkowe przykłady z wcześniejszych etapów: /, /home, /start, /info,
+/lifecycle, /forward-demo. Stary /tasks/added nie jest już używany.
 
-## Etap 2
+Walidacja: nazwa wymagana, do 120 znaków; istniejący przedmiot; czas 1–1440 minut.
+Nieznany identyfikator zadania zwraca 404.
+Przycisk „Anuluj” i anulowanie potwierdzenia usunięcia nie modyfikują danych.
 
-Dodano formularz zadania z polami: nazwa, przedmiot i czas wykonania w minutach.
-Zaimplementowano walidację po stronie serwera, zachowanie danych przy błędach
-oraz Post/Redirect/Get. Formularz nie zapisuje jeszcze danych na stałe.
+## Widoki JSTL
 
-Dodano także servlet informacyjny, demonstrację cyklu życia servletu
-oraz przykład forward. Testy ręczne zakończyły się pomyślnie.
+Użyto c:out, c:forEach, c:if, c:choose i c:url, dodatkowo c:param i c:set.
+JSP nie zawierają skryptletów. Wartości użytkownika są wyświetlane przez c:out.
+Licznik addedCount w stopce dotyczy dodawania w jednej sesji;
+nie zmienia się przy edycji, usuwaniu ani odświeżaniu listy.
 
-- Menu etapu: http://localhost:8090/studyplanner/etap02.html
-- Formularz: http://localhost:8090/studyplanner/tasks/add
-- Informacje o żądaniu: http://localhost:8090/studyplanner/info
-- Cykl życia: http://localhost:8090/studyplanner/lifecycle
-- Forward: http://localhost:8090/studyplanner/forward-demo
+## Dokumentacja i etapy
 
-Dokumentacja etapu: docs/DOKUMENTACJA_ETAP_02.md.
+- etap-01 – środowisko, Maven i pierwszy servlet.
+- etap-02 – walidacja, PRG, informacje o żądaniu i cykl życia.
+- etap-03 – JSP, wspólne fragmenty, EL i sesja.
+- etap-04 – model, repozytoria, powiązane encje i kontroler MVC.
+- etap-05 – pełny CRUD, wyszukiwanie i JSTL.
+
+Dokumentacja etapu 5: docs/Pryimak_Illia_dokumentacja_etap05.docx.
+
+Część II będzie realizowana na kolejnych zajęciach.
