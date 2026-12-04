@@ -5,8 +5,8 @@
 <section class="card">
     <p class="eyebrow">Planowanie nauki</p>
     <h1>Twój plan nauki</h1>
-    <p>Dodaj zadanie, wybierz przedmiot i określ przewidywany czas pracy.</p>
-    <a class="button" href="${pageContext.request.contextPath}/tasks/add">Dodaj zadanie</a>
+    <p>Przeglądaj zadania, zobacz szczegóły i dodawaj nowe do wybranego przedmiotu.</p>
+    <a class="button" href="${pageContext.request.contextPath}/tasks">Zobacz zadania</a>
 </section>
 <section class="card">
     <h2>Formularz powitalny</h2>

@@ -15,6 +15,7 @@
         <a class="brand" href="${pageContext.request.contextPath}/">StudyPlanner</a>
         <nav aria-label="Menu główne">
             <a href="${pageContext.request.contextPath}/">Start</a>
+            <a href="${pageContext.request.contextPath}/tasks">Zadania</a>
             <a href="${pageContext.request.contextPath}/tasks/add">Dodaj zadanie</a>
             <a href="${pageContext.request.contextPath}/info">Informacje o żądaniu</a>
         </nav>
